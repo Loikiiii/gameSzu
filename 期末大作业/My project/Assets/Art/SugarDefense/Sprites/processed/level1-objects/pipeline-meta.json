@@ -1,0 +1,258 @@
+{
+  "target": "asset",
+  "mode": "single",
+  "prompt": "",
+  "role": "",
+  "input": "Assets/Art/SugarDefense/Sprites/raw/level1-objects-sheet.png",
+  "threshold": 100,
+  "edge_threshold": 150,
+  "duration": 200,
+  "rows": 2,
+  "cols": 3,
+  "cell_size": 128,
+  "fit_scale": 0.92,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "center",
+  "shared_scale": true,
+  "component_mode": "largest",
+  "component_padding": 12,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "level1_object-1",
+    "level1_object-2",
+    "level1_object-3",
+    "level1_object-4",
+    "level1_object-5",
+    "level1_object-6"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 80644,
+      "selected_component_bbox": [
+        116,
+        54,
+        425,
+        489
+      ],
+      "crop_bbox": [
+        104,
+        42,
+        437,
+        501
+      ],
+      "edge_touch": false,
+      "output_size": [
+        85,
+        117
+      ],
+      "paste_position": [
+        21,
+        5
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "component_mode": "largest",
+      "component_count": 2,
+      "selected_component_area": 60813,
+      "selected_component_bbox": [
+        91,
+        76,
+        356,
+        484
+      ],
+      "crop_bbox": [
+        79,
+        64,
+        368,
+        496
+      ],
+      "edge_touch": false,
+      "output_size": [
+        74,
+        110
+      ],
+      "paste_position": [
+        27,
+        9
+      ]
+    },
+    {
+      "grid": [
+        0,
+        2
+      ],
+      "source_box": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 80880,
+      "selected_component_bbox": [
+        0,
+        100,
+        354,
+        485
+      ],
+      "crop_bbox": [
+        0,
+        88,
+        366,
+        497
+      ],
+      "edge_touch": true,
+      "output_size": [
+        93,
+        104
+      ],
+      "paste_position": [
+        17,
+        12
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "component_mode": "largest",
+      "component_count": 8,
+      "selected_component_area": 59158,
+      "selected_component_bbox": [
+        143,
+        92,
+        421,
+        390
+      ],
+      "crop_bbox": [
+        131,
+        80,
+        433,
+        402
+      ],
+      "edge_touch": false,
+      "output_size": [
+        77,
+        82
+      ],
+      "paste_position": [
+        25,
+        23
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "component_mode": "largest",
+      "component_count": 10,
+      "selected_component_area": 61422,
+      "selected_component_bbox": [
+        70,
+        72,
+        368,
+        407
+      ],
+      "crop_bbox": [
+        58,
+        60,
+        380,
+        419
+      ],
+      "edge_touch": false,
+      "output_size": [
+        82,
+        92
+      ],
+      "paste_position": [
+        23,
+        18
+      ]
+    },
+    {
+      "grid": [
+        1,
+        2
+      ],
+      "source_box": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "component_mode": "largest",
+      "component_count": 2,
+      "selected_component_area": 67385,
+      "selected_component_bbox": [
+        5,
+        77,
+        348,
+        409
+      ],
+      "crop_bbox": [
+        0,
+        65,
+        360,
+        421
+      ],
+      "edge_touch": true,
+      "output_size": [
+        92,
+        91
+      ],
+      "paste_position": [
+        18,
+        18
+      ]
+    }
+  ],
+  "edge_touch_frames": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}

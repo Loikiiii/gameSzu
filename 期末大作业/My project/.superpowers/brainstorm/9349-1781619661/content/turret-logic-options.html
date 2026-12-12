@@ -1,0 +1,299 @@
+<style>
+  .turret-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .turret-card {
+    border: 1px solid rgba(16, 76, 68, 0.16);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.84);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  }
+  .turret-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(20, 128, 104, 0.36);
+    box-shadow: 0 14px 34px rgba(11, 68, 57, 0.12);
+  }
+  .turret-card.selected {
+    border-color: rgba(29, 151, 122, 0.9);
+    box-shadow: 0 16px 38px rgba(22, 137, 110, 0.2);
+  }
+  .playfield {
+    position: relative;
+    height: 210px;
+    background:
+      radial-gradient(circle at 18% 22%, rgba(249, 132, 112, 0.22) 0 10px, transparent 11px),
+      radial-gradient(circle at 82% 70%, rgba(249, 132, 112, 0.2) 0 8px, transparent 9px),
+      linear-gradient(140deg, #dff2ce, #edf7d8 58%, #d6efcf);
+  }
+  .path {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 84px;
+    height: 54px;
+    background: #44c6b7;
+    border-top: 8px solid rgba(24, 114, 122, 0.28);
+    border-bottom: 8px solid rgba(24, 114, 122, 0.28);
+    border-radius: 999px;
+    transform: rotate(-8deg);
+  }
+  .pad {
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #e9dfc9;
+    border: 5px solid #cfc2a7;
+    box-shadow: inset 0 0 0 10px rgba(255,255,255,0.36), 0 10px 22px rgba(36, 90, 72, 0.14);
+  }
+  .tower {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    border-radius: 42% 46% 48% 44%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(145deg, #8bd95d, #2e8d46);
+    border: 3px solid rgba(17, 89, 50, 0.42);
+  }
+  .enemy {
+    position: absolute;
+    width: 24px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ee8a78;
+    border: 3px solid rgba(172, 77, 66, 0.24);
+  }
+  .enemy.one { left: 65px; top: 72px; }
+  .enemy.two { right: 72px; top: 130px; }
+  .label-chip {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.8);
+    color: #245d52;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nozzle {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #1b6b4a;
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.35);
+  }
+  .nozzle.n { left: 50%; top: -7px; transform: translateX(-50%); }
+  .nozzle.e { right: -7px; top: 50%; transform: translateY(-50%); }
+  .nozzle.s { left: 50%; bottom: -7px; transform: translateX(-50%); }
+  .nozzle.w { left: -7px; top: 50%; transform: translateY(-50%); }
+  .bolt {
+    position: absolute;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(23,105,81,0), #1b9a74);
+    transform-origin: left center;
+  }
+  .bolt.a { left: 145px; top: 110px; width: 76px; transform: rotate(-156deg); }
+  .bolt.b { left: 188px; top: 112px; width: 95px; transform: rotate(20deg); }
+  .sector {
+    position: absolute;
+    left: 103px;
+    top: 74px;
+    width: 112px;
+    height: 74px;
+    border-radius: 999px 999px 20px 20px;
+    background: conic-gradient(from 300deg, rgba(65, 183, 147, 0.1), rgba(65, 183, 147, 0.56), rgba(65, 183, 147, 0.1));
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+  }
+  .head {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 54px;
+    height: 28px;
+    border-radius: 999px;
+    transform: translate(-50%, -50%) rotate(20deg);
+    background: #3c9c67;
+    border: 3px solid rgba(19, 90, 57, 0.42);
+  }
+  .orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    border: 2px dashed rgba(44, 134, 117, 0.38);
+    transform: translate(-50%, -50%);
+  }
+  .drone {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #62d7ff;
+    border: 3px solid rgba(16, 93, 124, 0.26);
+    box-shadow: 0 0 18px rgba(94, 211, 255, 0.46);
+  }
+  .drone.d1 { left: 72px; top: 36px; }
+  .drone.d2 { left: 169px; top: 116px; }
+  .spray {
+    position: absolute;
+    right: 88px;
+    top: 100px;
+    width: 98px;
+    height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107, 224, 180, 0.65), rgba(107, 224, 180, 0.06) 70%);
+    border: 2px solid rgba(44, 142, 113, 0.18);
+  }
+  .vine {
+    position: absolute;
+    left: 154px;
+    top: 102px;
+    width: 138px;
+    height: 60px;
+    border-top: 6px solid #299968;
+    border-radius: 70% 30% 0 0;
+    transform: rotate(8deg);
+  }
+  .card-copy {
+    padding: 16px 18px 18px;
+  }
+  .card-copy h3 {
+    margin: 0 0 8px;
+    color: #164f45;
+    font-size: 20px;
+  }
+  .card-copy p {
+    margin: 8px 0;
+    color: #376b60;
+    line-height: 1.45;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .tag {
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(54, 154, 122, 0.12);
+    color: #246052;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .recommend {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(32, 124, 103, 0.16);
+    color: #285e55;
+  }
+  @media (max-width: 900px) {
+    .turret-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<h2>炮塔攻击逻辑：抛开现在的“头部硬旋转”</h2>
+<p class="subtitle">点选你觉得最顺眼、最适合这张血管地图的方向。我推荐先试 C 或 D，因为它们几乎消灭了“朝不同方向开火很别扭”的根因。</p>
+
+<div class="turret-grid">
+  <div class="turret-card card" data-choice="a-ring" onclick="toggleSelect(this)">
+    <div class="playfield">
+      <div class="label-chip">A 多喷口环形塔</div>
+      <div class="path"></div>
+      <div class="enemy one"></div>
+      <div class="enemy two"></div>
+      <div class="pad" style="left:122px;top:78px;">
+        <div class="tower">
+          <div class="nozzle n"></div><div class="nozzle e"></div><div class="nozzle s"></div><div class="nozzle w"></div>
+        </div>
+      </div>
+      <div class="bolt a"></div>
+      <div class="bolt b"></div>
+    </div>
+    <div class="card-copy">
+      <h3>不用转头，只从最近喷口发射</h3>
+      <p>塔身保持稳定，按目标方向选择 4 或 8 个喷口之一。视觉会像“自动分泌/喷射”，不会出现头像倒转或被扭过去。</p>
+      <p><strong>逻辑：</strong>最近目标或最高进度目标都可用；发射点从喷口表选取，弹体仍追踪。</p>
+      <div class="tag-row"><span class="tag">改动小</span><span class="tag">方向自然</span><span class="tag">适合苦瓜/胰岛素</span></div>
+    </div>
+  </div>
+
+  <div class="turret-card card" data-choice="b-sector" onclick="toggleSelect(this)">
+    <div class="playfield">
+      <div class="label-chip">B 扇区锁定塔</div>
+      <div class="path"></div>
+      <div class="enemy one"></div>
+      <div class="enemy two"></div>
+      <div class="sector"></div>
+      <div class="pad" style="left:122px;top:78px;">
+        <div class="tower"></div>
+        <div class="head"></div>
+      </div>
+    </div>
+    <div class="card-copy">
+      <h3>只允许 8 个朝向，像战棋单位</h3>
+      <p>炮头不会连续旋转，而是吸附到 N/NE/E/SE/S/SW/W/NW 八方向。切换时加 0.08 秒小过渡，像“锁定扇区”。</p>
+      <p><strong>逻辑：</strong>敌人进扇区后持续攻击；跨扇区才换朝向。优先打路径进度最高的目标。</p>
+      <div class="tag-row"><span class="tag">保留炮塔感</span><span class="tag">需要方向帧</span><span class="tag">清晰可读</span></div>
+    </div>
+  </div>
+
+  <div class="turret-card card" data-choice="c-orbit" onclick="toggleSelect(this)">
+    <div class="playfield">
+      <div class="label-chip">C 轨道胰岛素塔</div>
+      <div class="path"></div>
+      <div class="enemy one"></div>
+      <div class="enemy two"></div>
+      <div class="pad" style="left:122px;top:78px;">
+        <div class="orbit"></div>
+        <div class="tower"></div>
+        <div class="drone d1"></div>
+      </div>
+      <div class="drone d2"></div>
+      <div class="bolt b"></div>
+    </div>
+    <div class="card-copy">
+      <h3>塔不瞄准，轨道小球负责出击</h3>
+      <p>塔身像生物培养舱，周围 1-3 个小胰岛素球环绕。攻击时最近的小球脱轨飞向目标，再重新生成。</p>
+      <p><strong>逻辑：</strong>每个小球有独立冷却；升级增加轨道球数量，天然表现攻速提升。</p>
+      <div class="tag-row"><span class="tag">最顺滑</span><span class="tag">升级反馈强</span><span class="tag">可生成新形象</span></div>
+    </div>
+  </div>
+
+  <div class="turret-card card" data-choice="d-zone" onclick="toggleSelect(this)">
+    <div class="playfield">
+      <div class="label-chip">D 路径预判净化塔</div>
+      <div class="path"></div>
+      <div class="enemy one"></div>
+      <div class="enemy two"></div>
+      <div class="pad" style="left:122px;top:78px;">
+        <div class="tower"></div>
+      </div>
+      <div class="vine"></div>
+      <div class="spray"></div>
+    </div>
+    <div class="card-copy">
+      <h3>打未来位置，不打当前坐标</h3>
+      <p>塔朝路径投放“纤维网/苦味净化雾”，在敌人前方生成短暂区域。目标从“转头追人”变成“预测路段控场”。</p>
+      <p><strong>逻辑：</strong>选射程内路径进度最高敌人，取它前方 0.6-1.0 秒的位置落点，造成持续伤害或减速。</p>
+      <div class="tag-row"><span class="tag">策略感强</span><span class="tag">完全避开旋转问题</span><span class="tag">适合纤维/苦瓜主题</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="recommend">
+  <strong>我的推荐：</strong>如果你想最快修掉“方向别扭”，选 A；如果想让游戏变得更有特色，选 C；如果想让塔防策略更聪明，选 D。B 是最像传统炮塔的稳妥方案。
+</div>

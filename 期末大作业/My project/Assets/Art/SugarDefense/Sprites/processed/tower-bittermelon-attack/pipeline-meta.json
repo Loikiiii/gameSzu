@@ -1,0 +1,175 @@
+{
+  "target": "asset",
+  "mode": "attack",
+  "prompt": "",
+  "role": "",
+  "input": "Assets/Art/SugarDefense/Sprites/raw/tower-bittermelon-attack-sheet.png",
+  "threshold": 100,
+  "edge_threshold": 150,
+  "duration": 110,
+  "rows": 2,
+  "cols": 2,
+  "cell_size": 627,
+  "fit_scale": 0.88,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "center",
+  "shared_scale": true,
+  "component_mode": "largest",
+  "component_padding": 18,
+  "min_component_area": 1,
+  "edge_touch_margin": 8,
+  "frame_labels": [
+    "tower_bittermelon_attack-1",
+    "tower_bittermelon_attack-2",
+    "tower_bittermelon_attack-3",
+    "tower_bittermelon_attack-4"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 113271,
+      "selected_component_bbox": [
+        121,
+        43,
+        489,
+        546
+      ],
+      "crop_bbox": [
+        103,
+        25,
+        507,
+        564
+      ],
+      "edge_touch": false,
+      "output_size": [
+        413,
+        551
+      ],
+      "paste_position": [
+        107,
+        38
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 109293,
+      "selected_component_bbox": [
+        71,
+        115,
+        456,
+        551
+      ],
+      "crop_bbox": [
+        53,
+        97,
+        474,
+        569
+      ],
+      "edge_touch": false,
+      "output_size": [
+        430,
+        483
+      ],
+      "paste_position": [
+        98,
+        72
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 110573,
+      "selected_component_bbox": [
+        110,
+        97,
+        499,
+        530
+      ],
+      "crop_bbox": [
+        92,
+        79,
+        517,
+        548
+      ],
+      "edge_touch": false,
+      "output_size": [
+        435,
+        480
+      ],
+      "paste_position": [
+        96,
+        73
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 113170,
+      "selected_component_bbox": [
+        93,
+        35,
+        461,
+        538
+      ],
+      "crop_bbox": [
+        75,
+        17,
+        479,
+        556
+      ],
+      "edge_touch": false,
+      "output_size": [
+        413,
+        551
+      ],
+      "paste_position": [
+        107,
+        38
+      ]
+    }
+  ],
+  "edge_touch_frames": []
+}

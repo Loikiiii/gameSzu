@@ -1,0 +1,11 @@
+.DS_Store
+[Ll]ibrary/
+[Tt]emp/
+[Tt]mp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.slnx

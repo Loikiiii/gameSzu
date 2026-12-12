@@ -1,0 +1,155 @@
+{
+  "target": "asset",
+  "mode": "attack",
+  "prompt": "",
+  "role": "",
+  "input": "Assets/Art/SugarDefense/Sprites/raw/tower-bittermelon-head-attack-sheet.png",
+  "threshold": 100,
+  "edge_threshold": 150,
+  "duration": 200,
+  "rows": 2,
+  "cols": 2,
+  "cell_size": 627,
+  "fit_scale": 0.88,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "center",
+  "shared_scale": true,
+  "component_mode": "all",
+  "component_padding": 0,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "tower-bittermelon-head-attack-1",
+    "tower-bittermelon-head-attack-2",
+    "tower-bittermelon-head-attack-3",
+    "tower-bittermelon-head-attack-4"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        89,
+        109,
+        553,
+        508
+      ],
+      "edge_touch": false,
+      "output_size": [
+        484,
+        416
+      ],
+      "paste_position": [
+        71,
+        105
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        57,
+        109,
+        521,
+        508
+      ],
+      "edge_touch": false,
+      "output_size": [
+        484,
+        416
+      ],
+      "paste_position": [
+        71,
+        105
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        89,
+        87,
+        617,
+        486
+      ],
+      "edge_touch": false,
+      "output_size": [
+        551,
+        416
+      ],
+      "paste_position": [
+        38,
+        105
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        57,
+        87,
+        521,
+        486
+      ],
+      "edge_touch": false,
+      "output_size": [
+        484,
+        416
+      ],
+      "paste_position": [
+        71,
+        105
+      ]
+    }
+  ],
+  "edge_touch_frames": []
+}
